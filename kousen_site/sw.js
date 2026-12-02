@@ -1,12 +1,14 @@
 // 知育Webアプリ KouSen式 Service Worker
 // ファイルを更新したら VERSION を上げてください（古いキャッシュが入れ替わります）
-const VERSION = 'v75';
+const VERSION = 'v76';
 const CACHE = 'kousen-' + VERSION;
 const FONT_CACHE = 'kousen-fonts';
 const ASSETS = [
   './',
   './ks-bg.css',
   './ks-bg.js',
+  './ks-reco.css',
+  './ks-reco.js',
   './img/kousen_bg.webp',
   './index.html',
   './korokoro_puzzle.html',
@@ -821,7 +823,7 @@ const ASSETS = [
 //  - サーバーが「.html なしのURL」へ転送（リダイレクト）するため、転送後のレスポンスは
 //    そのまま使えない（画面遷移で使うとエラーになる）。保存前に作り直す
 // ---------------------------------------------------------------------------
-const CORE = ASSETS.filter(a => a === './' || a === './index.html' || /^\.\/cat_[^/]*\.html$/.test(a) || a.endsWith('.webmanifest'));
+const CORE = ASSETS.filter(a => a === './' || a === './index.html' || /^\.\/cat_[^/]*\.html$/.test(a) || a.endsWith('.webmanifest') || /^\.\/ks-[^/]*\.(css|js)$/.test(a));
 const ORDER = { html: 0, webmanifest: 0, webp: 1, jpg: 2, png: 3 };
 const FILL_ORDER = ASSETS.slice().sort((a, b) => (ORDER[ext(a)] ?? 1) - (ORDER[ext(b)] ?? 1));
 const FILL_CONCURRENCY = 4;

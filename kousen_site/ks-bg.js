@@ -44,3 +44,26 @@
   document.addEventListener('transitionend',queue,true);
   new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','open']});
 })();
+
+/* トップの「きょうのおすすめ」から来たとき（?go=1）は、そのままゲームを始める。
+   はじめての ゲームで「あそびかた」が出ているときは、それを とじたあとに始める。 */
+(function(){
+  var u;try{u=new URLSearchParams(location.search)}catch(e){return}
+  if(u.get('go')!=='1')return;
+  // もどる・再読み込みで もう一度 自動スタートしないように、URL から go を消しておく
+  try{u.delete('go');var q=u.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}
+  function vis(e){return !!e&&!!(e.offsetWidth||e.offsetHeight||e.getClientRects().length)}
+  function startBtn(){var b=document.getElementById('start')||document.getElementById('go');return vis(b)&&!b.disabled?b:null}
+  function go(){var b=startBtn();if(b)b.click()}
+  window.addEventListener('load',function(){
+    // カテゴリ用の むずかしさ選び（pick）が おわってから
+    setTimeout(function(){
+      var t=document.getElementById('tuto');
+      if(t&&t.open){
+        var done=false,fire=function(){if(done)return;done=true;setTimeout(go,120)};
+        t.addEventListener('close',fire);
+        new MutationObserver(function(){if(!t.open)fire()}).observe(t,{attributes:true,attributeFilter:['open']});
+      }else go();
+    },350);
+  });
+})();

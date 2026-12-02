@@ -1,0 +1,30 @@
+/* KouSen式：生年月の入力・きょうのおすすめ */
+.pills .ksRecoBtn{--accent:#D9822B;border-color:var(--accent);color:var(--accent)}
+.pills .ksSetBtn{--accent:#5B6782;border-color:var(--accent);color:var(--accent)}
+
+/* 生年月 */
+.ksb .body{padding:16px 20px 20px}
+.ksb-lead{margin:0 0 14px;font-size:1.1rem;font-weight:600;line-height:1.5}
+.ksb-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.ksb-row label{display:inline-flex;align-items:center;gap:6px;font-size:1.05rem}
+.ksb-row select{font:inherit;font-size:1.1rem;height:48px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#1F2A44;min-width:96px}
+.ksb-row label:last-child select{min-width:74px}
+.ksb-grade{min-height:1.5em;margin:12px 0 0;font-size:.98rem;color:#1F8A4C;font-weight:600}
+.ksb-err{min-height:1.2em;margin:4px 0 0;font-size:.92rem;color:#C62F2F}
+.ksb-save{display:block;width:100%;height:52px;margin:8px 0 0;border:0;border-radius:14px;background:#274F8E;color:#fff;font:inherit;font-size:1.1rem;font-weight:600;box-shadow:0 4px 0 #183766;cursor:pointer}
+.ksb-save:active{transform:translateY(3px);box-shadow:0 1px 0 #183766}
+.ksb-note{margin:16px 0 0;font-size:.8rem;line-height:1.6;color:var(--sub)}
+.ksb .close[hidden]{display:none}
+
+/* おすすめ */
+.ksr .body{padding:12px 16px 18px}
+.ksr-sub{margin:0 0 10px;font-size:.95rem;font-weight:600;color:#D9822B}
+.ksr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ksr-card{display:block;border-radius:16px;overflow:hidden;text-decoration:none;color:#1F2A44;background:#fff;border:2px solid #E3C79F;box-shadow:0 4px 0 #E3C79F;transition:transform .12s,box-shadow .12s}
+.ksr-card:active{transform:translateY(3px);box-shadow:0 1px 0 #E3C79F}
+.ksr-card img{display:block;width:100%;height:auto;aspect-ratio:720/200;object-fit:cover;object-position:right center;background:#F3EEE6}
+.ksr-txt{display:block;padding:8px 12px 10px}
+.ksr-name{display:block;font-size:1.1rem;font-weight:600;line-height:1.35}
+.ksr-desc{display:block;margin-top:2px;font-size:.82rem;line-height:1.5;color:#46516B}
+.ksr-name rt,.ksr-desc rt{font-size:.5em}
+.ksr-all{display:block;margin:14px 0 0;padding:12px;border-radius:12px;text-align:center;font-weight:600;color:#274F8E;background:#EEF3FA;text-decoration:none}
