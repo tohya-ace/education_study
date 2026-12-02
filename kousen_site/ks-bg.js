@@ -8,10 +8,14 @@
     if(m) return parseFloat(m[1]);
     return 1;
   }
+  var cache=null;  // 1回のしらべ直しの中だけで使う（同じ親を何度も調べない）
   function opaqueBg(el){
-    var cs=getComputedStyle(el);
-    if(cs.backgroundImage&&cs.backgroundImage!=='none') return true;
-    return alphaOf(cs.backgroundColor)>0.05;
+    if(cache&&cache.has(el)) return cache.get(el);
+    var cs=getComputedStyle(el),r;
+    if(cs.backgroundImage&&cs.backgroundImage!=='none') r=true;
+    else r=alphaOf(cs.backgroundColor)>0.05;
+    if(cache) cache.set(el,r);
+    return r;
   }
   function onBackground(el){
     // 表の見出し（caption）は表の外側に描かれるので、表の背景は見ない
@@ -26,23 +30,49 @@
     for(var n=el.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.nodeValue.trim()) return true; }
     return false;
   }
-  var pending=false;
+  var SKIP=/^(SCRIPT|STYLE|SVG|PATH|RT|RP|G|RECT|CIRCLE|LINE|POLYGON|TEXT|TSPAN)$/i;
+  var timer=0, checked=typeof WeakSet==='function'?new WeakSet():null;
+  function setOne(el){
+    var on=onBackground(el), has=el.classList.contains('ks-onbg');
+    if(on&&!has) el.classList.add('ks-onbg'); else if(!on&&has) el.classList.remove('ks-onbg');
+    if(checked) checked.add(el);
+  }
   function scan(){
-    pending=false;
-    var all=document.body?document.body.getElementsByTagName('*'):[];
+    timer=0;
+    if(!document.body) return;
+    cache=typeof Map==='function'?new Map():null;
+    var all=document.body.getElementsByTagName('*');
     for(var i=0;i<all.length;i++){
       var el=all[i];
-      if(/^(SCRIPT|STYLE|SVG|PATH|RT|RP)$/i.test(el.tagName)) continue;
-      if(hasOwnText(el)){
-        if(onBackground(el)) el.classList.add('ks-onbg'); else el.classList.remove('ks-onbg');
-      }
+      if(SKIP.test(el.tagName)||!hasOwnText(el)) continue;
+      // 変わるときだけ書きかえる（書きかえると また しらべ直しが はしり、重くなるため）
+      setOne(el);
     }
+    cache=null;
   }
-  function queue(){ if(!pending){ pending=true; requestAnimationFrame(scan); } }
+  // 画面の切りかえが おちついてから まとめて しらべ直す（ゲーム中の 数字や タイマーの変化では しらべない）
+  function queue(){ if(!timer) timer=setTimeout(scan,180); }
+  function onlyMine(r){
+    if(r.type!=='attributes'||r.attributeName!=='class') return false;
+    var a=(r.oldValue||'').replace(/\bks-onbg\b/g,'').trim().split(/\s+/).sort().join(' ');
+    var b=(r.target.getAttribute('class')||'').replace(/\bks-onbg\b/g,'').trim().split(/\s+/).sort().join(' ');
+    return a===b;
+  }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',queue); else queue();
   window.addEventListener('load',queue);
-  document.addEventListener('transitionend',queue,true);
-  new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','open']});
+  document.addEventListener('transitionend',function(e){ if(e.target===document.body||(e.target.children&&e.target.children.length)) queue(); },true);
+  new MutationObserver(function(rs){
+    for(var i=0;i<rs.length;i++){ var r=rs[i];
+      if(r.type==='childList'){ if(r.target.nodeType===1&&!SKIP.test(r.target.tagName)&&(r.addedNodes.length||r.removedNodes.length)){
+        // 文字だけの入れかえ（スコアやタイマー）は しらべない
+        var el=false; for(var j=0;j<r.addedNodes.length;j++) if(r.addedNodes[j].nodeType===1){el=true;break}
+        for(var k=0;!el&&k<r.removedNodes.length;k++) if(r.removedNodes[k].nodeType===1){el=true;break}
+        if(el){ queue(); return; }
+        // はじめて文字が入った要素だけ、その場で調べる
+        if(checked&&!checked.has(r.target)&&hasOwnText(r.target)) setOne(r.target); } }
+      else if(!onlyMine(r)){ queue(); return; }
+    }
+  }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','hidden','open']});
 })();
 
 /* トップの「きょうのおすすめ」から来たとき（?go=1）は、そのままゲームを始める。
