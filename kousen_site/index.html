@@ -548,7 +548,9 @@ dialog.bm::backdrop{background:rgba(15,25,45,.55)}
 
   // 初めてのアクセスではさいしょからひょうじ（ホームがめんからひらいたときは除く）
   let seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
-  if(!seen&&!standalone)openBm();
+  // アプリの中（html.ks-inapp）では出さない
+  const inApp=document.documentElement.classList.contains('ks-inapp')||!!window.ReactNativeWebView;
+  if(!seen&&!standalone&&!inApp)openBm();
 
   // ---- Android: その場でインストールできるときはボタンを出す ----
   let deferred=null;

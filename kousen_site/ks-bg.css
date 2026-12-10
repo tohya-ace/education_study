@@ -12,3 +12,6 @@ html.ks-menu{--ks-veil:.25}
 
 /* 背景イラストの上に直接のっている文字は白にする（ks-bg.js が class="ks-onbg" を付ける） */
 .ks-onbg{color:#fff!important}
+
+/* アプリの中ではブラウザ向けの案内（ブックマークのススメ・インストール）を出さない */
+html.ks-inapp #openBm,html.ks-inapp #bm,html.ks-inapp #installNow,html.ks-inapp p.foot{display:none!important}

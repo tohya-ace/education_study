@@ -1,3 +1,13 @@
+/* アプリ（KouSen式アプリの WebView）の中で開いているときは <html class="ks-inapp"> を付ける。
+ * ブックマークのススメなど、ブラウザ向けの案内を隠すため（ks-bg.css）。
+ * アプリ側でも同じものを隠しているが、読み込みのタイミングで漏れたときのための二重の対策 */
+(function(){
+  try{
+    if(window.ReactNativeWebView||window.KOUSEN_APP||/KouSenApp/.test(navigator.userAgent))
+      document.documentElement.classList.add('ks-inapp');
+  }catch(e){}
+})();
+
 /* 背景イラストの上に直接のっている文字に class="ks-onbg" を付ける（白い文字にするため） */
 (function(){
   function alphaOf(c){
