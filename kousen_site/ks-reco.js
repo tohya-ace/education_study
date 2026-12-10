@@ -76,6 +76,10 @@
         '<p class="ksb-err" id="ksErr" role="alert"></p>' +
         '<button class="ksb-save" id="ksSave" type="button">決定する</button>' +
         '<p class="ksb-note">生年月は、学年に合ったおすすめゲームを表示するためだけに使います。この端末の中にだけ保存され、外部に送信されることはありません。あとから「設定」でいつでも変更できます。</p>' +
+        '<div class="ksb-family" id="ksFamily" hidden>' +
+          '<p class="ksb-family-title">保護者の方へ</p>' +
+          '<button class="ksb-family-btn" id="ksFamilyBtn" type="button">家族の端末（子どもの端末の追加・解除）</button>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(birthDlg);
     wire(birthDlg, function(){ if(birthMode !== 'first') closeDlg(birthDlg); });
@@ -83,6 +87,14 @@
     $('ksYear').addEventListener('change', showGrade);
     $('ksMonth').addEventListener('change', showGrade);
     $('ksSave').addEventListener('click', saveBirth);
+    $('ksFamilyBtn').addEventListener('click', function(){
+      closeDlg(birthDlg);
+      try{ window.KouSenNative.postMessage('familyMenu'); }catch(e){}
+    });
+  }
+  /** アプリの中で開いていて、「家族の端末」画面が使えるか */
+  function canFamily(){
+    try{ return !!(window.KOUSEN_APP && window.KOUSEN_APP.familyMenu && window.KouSenNative); }catch(e){ return false; }
   }
   function readSel(){ var y = +$('ksYear').value, m = +$('ksMonth').value; return y && m ? {y: y, m: m} : null; }
   function isFuture(b){ var now = new Date(); return b.y > now.getFullYear() || (b.y === now.getFullYear() && b.m > now.getMonth() + 1); }
@@ -102,6 +114,7 @@
     $('ksBirthTitle').textContent = mode === 'first' ? 'はじめに' : '設定';
     $('ksBirthLead').textContent = mode === 'first' ? 'お子様の生年月を入力してください' : 'お子様の生年月（変更できます）';
     $('ksBirthClose').hidden = mode === 'first';
+    $('ksFamily').hidden = mode === 'first' || !canFamily();
     $('ksSave').textContent = mode === 'first' ? '決定する' : '保存する';
     $('ksYear').innerHTML = yearOptions(b ? b.y : null);
     $('ksMonth').innerHTML = monthOptions(b ? b.m : null);
