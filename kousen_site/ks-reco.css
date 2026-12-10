@@ -33,3 +33,5 @@
 .ksr-desc{display:block;margin-top:2px;font-size:.82rem;line-height:1.5;color:#46516B}
 .ksr-name rt,.ksr-desc rt{font-size:.5em}
 .ksr-all{display:block;margin:14px 0 0;padding:12px;border-radius:12px;text-align:center;font-weight:600;color:#274F8E;background:#EEF3FA;text-decoration:none}
+.ksb-ver{margin:14px 0 0;font-size:.72rem;color:var(--sub);text-align:right}
+.ksb-ver[hidden]{display:none}

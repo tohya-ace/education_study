@@ -80,6 +80,7 @@
           '<p class="ksb-family-title">保護者の方へ</p>' +
           '<button class="ksb-family-btn" id="ksFamilyBtn" type="button">家族の端末（子どもの端末の追加・解除）</button>' +
         '</div>' +
+        '<p class="ksb-ver" id="ksVer" hidden></p>' +
       '</div>';
     document.body.appendChild(birthDlg);
     wire(birthDlg, function(){ if(birthMode !== 'first') closeDlg(birthDlg); });
@@ -89,12 +90,21 @@
     $('ksSave').addEventListener('click', saveBirth);
     $('ksFamilyBtn').addEventListener('click', function(){
       closeDlg(birthDlg);
-      try{ window.KouSenNative.postMessage('familyMenu'); }catch(e){}
+      // アプリから受け取った連絡口が無いときは、WebView の口へ直接送る
+      try{
+        if(window.KouSenNative) window.KouSenNative.postMessage('familyMenu');
+        else window.ReactNativeWebView.postMessage(JSON.stringify({type: 'familyMenu', data: null}));
+      }catch(e){}
     });
   }
   /** アプリの中で開いていて、「家族の端末」画面が使えるか */
   function canFamily(){
-    try{ return !!(window.KOUSEN_APP && window.KOUSEN_APP.familyMenu && window.KouSenNative); }catch(e){ return false; }
+    //  - アプリの情報（KOUSEN_APP）が届いていれば、その familyMenu に従う
+    //  - 届いていなくても、アプリの中（ReactNativeWebView がある）なら出す（端末によって情報が遅れて届くことがあるため）
+    try{
+      if(window.KOUSEN_APP && 'familyMenu' in window.KOUSEN_APP) return !!window.KOUSEN_APP.familyMenu;
+      return !!window.ReactNativeWebView;
+    }catch(e){ return false; }
   }
   function readSel(){ var y = +$('ksYear').value, m = +$('ksMonth').value; return y && m ? {y: y, m: m} : null; }
   function isFuture(b){ var now = new Date(); return b.y > now.getFullYear() || (b.y === now.getFullYear() && b.m > now.getMonth() + 1); }
@@ -115,6 +125,14 @@
     $('ksBirthLead').textContent = mode === 'first' ? 'お子様の生年月を入力してください' : 'お子様の生年月（変更できます）';
     $('ksBirthClose').hidden = mode === 'first';
     $('ksFamily').hidden = mode === 'first' || !canFamily();
+    // アプリの中では、設定画面の下にバージョンを出す（問い合わせのときの確認用）
+    var ver = '';
+    try{
+      if(window.KOUSEN_APP && window.KOUSEN_APP.version) ver = 'アプリ バージョン ' + window.KOUSEN_APP.version;
+      else if(window.ReactNativeWebView) ver = 'アプリ バージョン ―';
+    }catch(e){}
+    $('ksVer').textContent = ver;
+    $('ksVer').hidden = mode === 'first' || !ver;
     $('ksSave').textContent = mode === 'first' ? '決定する' : '保存する';
     $('ksYear').innerHTML = yearOptions(b ? b.y : null);
     $('ksMonth').innerHTML = monthOptions(b ? b.m : null);

@@ -222,9 +222,6 @@ dialog.bm::backdrop{background:rgba(15,25,45,.55)}
 .fig{display:flex;justify-content:center}
 .fig svg{width:100%;max-width:300px;height:auto;display:block}
 .fig svg text{font-family:var(--font)}
-.installNow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:12px 0 2px;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 #17773F}
-.installNow[hidden]{display:none}
-.installNow svg{width:22px;height:22px}
 .done{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#DFF5E7;color:#135C33;font-size:.92rem}
 .done[hidden]{display:none}
 
@@ -279,9 +276,6 @@ dialog.bm::backdrop{background:rgba(15,25,45,.55)}
       <h1><span class="kicker">k知ちk育いく・k学がくk習しゅう・k脳のうトレk総そうk合ごうアプリ</span>KouSen式<span class="rollIn" aria-hidden="true"><i style="background-color:var(--red)"></i><i style="background-color:var(--blue)"></i><i style="background-color:var(--green)"></i></span></h1>
     </div>
     <div class="pills">
-    <button class="bmBtn" id="openBm" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/><path d="M12 7.5v6M9 10.5h6" stroke-linecap="round"/></svg>ブックマークのススメ
-    </button>
     <button class="bmBtn pgBtn" id="openPg" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.2"/><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13a5.5 5.5 0 0 1 5.5 5.5V20"/><circle cx="17" cy="10" r="2.4"/><path d="M15.8 14.3A4.3 4.3 0 0 1 21 18.5V20"/></svg>保護者の方へ
     </button>
@@ -707,7 +701,6 @@ dialog.bm::backdrop{background:rgba(15,25,45,.55)}
 bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.s)})});try{var v=sessionStorage.getItem('subj_'+location.pathname);if(v&&document.querySelector('.subjtabs button[data-s="'+v+'"]'))set(v)}catch(e){}})();</script>
 
 
-  <p class="foot">ホームがめんについかすると、インターネットがつながらないところでもあそべます。</p>
 </div>
 
 <dialog class="bm" id="pg" aria-labelledby="pgTitle">
@@ -721,217 +714,10 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.s)})}
   </div>
 </dialog>
 
-<dialog class="bm" id="bm" aria-labelledby="bmTitle">
-  <div class="head">
-    <h2 id="bmTitle" tabindex="-1">ブックマークのススメ</h2>
-    <button class="close" id="closeBm" aria-label="k閉とじる">✕</button>
-  </div>
-  <div class="body">
-    <p class="why">「KouSen式」をスマートフォンやタブレットのホーム画面に追加しておくと、アプリのようにワンタップで開けます。</p>
-    <p class="done" id="already" hidden>この端末では、すでにホーム画面から開いています。</p>
-
-    <div class="os" role="tablist" aria-label="端末の種類">
-      <button role="tab" id="tab-ios" aria-controls="p-ios" aria-selected="true">iPhone・iPad</button>
-      <button role="tab" id="tab-and" aria-controls="p-and" aria-selected="false" tabindex="-1">Android</button>
-    </div>
-
-    <!-- ===== iOS ===== -->
-    <section class="panel" id="p-ios" role="tabpanel" aria-labelledby="tab-ios">
-      <div class="step">
-        <h3><span class="n">1</span>Safari でこのページを開き、画面下の「…」をタップ</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 150" role="img" aria-label="Safari の画面下にある「…」ボタンの場所">
-            <rect x="1" y="1" width="298" height="148" rx="16" fill="#fff" stroke="#C9D6E4" stroke-width="2"/>
-            <rect x="20" y="18" width="150" height="12" rx="6" fill="#DCE5EF"/><rect x="20" y="38" width="240" height="9" rx="4.5" fill="#EEF2F7"/><rect x="20" y="54" width="210" height="9" rx="4.5" fill="#EEF2F7"/>
-            <rect x="12" y="92" width="276" height="46" rx="23" fill="#EEF1F5"/>
-            <circle cx="38" cy="115" r="17" fill="#fff"/><path d="M41 107l-8 8 8 8" stroke="#1F2A44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="62" y="98" width="174" height="34" rx="17" fill="#fff"/><text x="149" y="120" text-anchor="middle" font-size="13" fill="#1F2A44">知育・学習・脳トレ総合アプリ KouSen式</text>
-            <circle cx="262" cy="115" r="17" fill="#fff"/><circle cx="254" cy="115" r="2.6" fill="#1F2A44"/><circle cx="262" cy="115" r="2.6" fill="#1F2A44"/><circle cx="270" cy="115" r="2.6" fill="#1F2A44"/>
-            <circle cx="262" cy="115" r="24" fill="none" stroke="#F08A24" stroke-width="4"/>
-            <path d="M262 64v18M254 75l8 8 8-8" stroke="#F08A24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <p>画面の下にボタンが見えないときは、ページを少し上にスクロールすると出てきます。</p>
-      </div>
-      <div class="step">
-        <h3><span class="n">2</span>メニューの「共有」をタップ</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 150" role="img" aria-label="メニューの中の「共有」">
-            <rect x="1" y="1" width="298" height="148" rx="16" fill="#F2F4F7" stroke="#C9D6E4" stroke-width="2"/>
-            <rect x="60" y="14" width="226" height="122" rx="16" fill="#fff"/>
-            <rect x="66" y="20" width="214" height="34" rx="10" fill="#FFF1E2"/>
-            <path d="M84 33v-8M80 29l4-4 4 4" stroke="#2F6FE0" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M79 31h-1.5v14h13v-14H89" stroke="#2F6FE0" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
-            <text x="102" y="42" font-size="14" fill="#1F2A44">共有</text>
-            <rect x="66" y="20" width="214" height="34" rx="10" fill="none" stroke="#F08A24" stroke-width="3.5"/>
-            <line x1="76" y1="62" x2="276" y2="62" stroke="#EEF1F5" stroke-width="1.5"/>
-            <rect x="78" y="74" width="14" height="14" rx="3" fill="none" stroke="#9AA7BF" stroke-width="2"/><text x="102" y="86" font-size="13" fill="#5B6782">ブックマークを追加</text>
-            <line x1="76" y1="98" x2="276" y2="98" stroke="#EEF1F5" stroke-width="1.5"/>
-            <circle cx="85" cy="117" r="7" fill="none" stroke="#9AA7BF" stroke-width="2"/><text x="102" y="122" font-size="13" fill="#5B6782">ページ内を検索</text>
-          </svg>
-        </div>
-      </div>
-      <div class="step">
-        <h3><span class="n">3</span>「ホーム画面に追加」をタップ</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 150" role="img" aria-label="共有メニューの中の「ホーム画面に追加」">
-            <rect x="1" y="1" width="298" height="148" rx="16" fill="#F2F4F7" stroke="#C9D6E4" stroke-width="2"/>
-            <rect x="14" y="14" width="272" height="122" rx="14" fill="#fff"/>
-            <text x="30" y="40" font-size="13" fill="#5B6782">コピー</text><line x1="26" y1="52" x2="274" y2="52" stroke="#EEF1F5" stroke-width="1.5"/>
-            <text x="30" y="74" font-size="13" fill="#5B6782">リーディングリストに追加</text><line x1="26" y1="86" x2="274" y2="86" stroke="#EEF1F5" stroke-width="1.5"/>
-            <rect x="20" y="92" width="260" height="38" rx="10" fill="#FFF1E2"/>
-            <text x="30" y="116" font-size="14" fill="#1F2A44">ホーム画面に追加</text>
-            <rect x="248" y="101" width="20" height="20" rx="5" fill="none" stroke="#1F2A44" stroke-width="2.2"/><path d="M258 105.5v11M252.5 111h11" stroke="#1F2A44" stroke-width="2.2" stroke-linecap="round"/>
-            <rect x="20" y="92" width="260" height="38" rx="10" fill="none" stroke="#F08A24" stroke-width="3.5"/>
-          </svg>
-        </div>
-        <p>見つからないときは、下にスクロールするか「さらに表示」をタップすると出てきます。</p>
-      </div>
-      <div class="step">
-        <h3><span class="n">4</span>右上の「追加」をタップ</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 150" role="img" aria-label="ホーム画面に追加の画面で、右上の「追加」の場所">
-            <rect x="1" y="1" width="298" height="148" rx="16" fill="#F2F4F7" stroke="#C9D6E4" stroke-width="2"/>
-            <text x="18" y="32" font-size="13" fill="#2F6FE0">キャンセル</text>
-            <text x="150" y="32" text-anchor="middle" font-size="13" fill="#1F2A44">ホーム画面に追加</text>
-            <text x="270" y="32" text-anchor="middle" font-size="14" fill="#2F6FE0">追加</text>
-            <rect x="248" y="13" width="44" height="28" rx="14" fill="none" stroke="#F08A24" stroke-width="3.5"/>
-            <rect x="14" y="52" width="272" height="50" rx="12" fill="#fff"/>
-            <image href="icons/icon-192.png" x="24" y="59" width="36" height="36"/>
-            <text x="74" y="82" font-size="14" fill="#1F2A44">KouSen式</text>
-            <rect x="14" y="108" width="272" height="32" rx="12" fill="#fff"/>
-            <text x="26" y="129" font-size="12" fill="#1F2A44">Webアプリとして開く</text>
-            <rect x="240" y="114" width="36" height="20" rx="10" fill="#34C759"/><circle cx="266" cy="124" r="8" fill="#fff"/>
-          </svg>
-        </div>
-        <p>「Webアプリとして開く」が出ているときは、オンのままにしてください。</p>
-      </div>
-      <div class="step">
-        <h3><span class="n">5</span>ホーム画面のアイコンから開けば完成</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 130" role="img" aria-label="ホーム画面にKouSen式のアイコンが並んだ様子">
-            <rect x="1" y="1" width="298" height="128" rx="16" fill="#9DB7D8" stroke="#C9D6E4" stroke-width="2"/>
-            <g fill="#fff" opacity=".55"><rect x="28" y="18" width="46" height="46" rx="12"/><rect x="94" y="18" width="46" height="46" rx="12"/><rect x="160" y="18" width="46" height="46" rx="12"/><rect x="28" y="80" width="46" height="46" rx="12" opacity=".0"/></g>
-            <image href="icons/icon-192.png" x="226" y="18" width="46" height="46"/>
-            <rect x="221" y="13" width="56" height="56" rx="16" fill="none" stroke="#F08A24" stroke-width="3.5"/>
-            <text x="249" y="88" text-anchor="middle" font-size="12" fill="#fff">KouSen式</text>
-            <g fill="#fff" opacity=".55"><rect x="28" y="92" width="46" height="26" rx="10"/><rect x="94" y="92" width="46" height="26" rx="10"/><rect x="160" y="92" width="46" height="26" rx="10"/></g>
-          </svg>
-        </div>
-      </div>
-      <p class="note">iOS 18 以前の Safari では、画面下の共有ボタン（四角から矢印が出ているボタン）をタップすると、手順 3 の画面が出ます。</p>
-    </section>
-
-    <!-- ===== Android ===== -->
-    <section class="panel" id="p-and" role="tabpanel" aria-labelledby="tab-and" hidden>
-      <button class="installNow" id="installNow" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>このボタンでホーム画面に追加する
-      </button>
-      <div class="step">
-        <h3><span class="n">1</span>Chrome でこのページを開き、右上の「⋮」をタップ</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 150" role="img" aria-label="Chrome の右上にある「⋮」ボタンの場所">
-            <rect x="1" y="1" width="298" height="148" rx="16" fill="#fff" stroke="#C9D6E4" stroke-width="2"/>
-            <rect x="2" y="2" width="296" height="52" rx="15" fill="#EEF1F5"/><rect x="2" y="40" width="296" height="14" fill="#EEF1F5"/>
-            <rect x="14" y="12" width="190" height="30" rx="15" fill="#fff"/><text x="30" y="32" font-size="12" fill="#1F2A44">知育・学習・脳トレ総合アプリ KouSen式</text>
-            <rect x="216" y="15" width="22" height="22" rx="5" fill="none" stroke="#1F2A44" stroke-width="2.2"/><text x="227" y="31" text-anchor="middle" font-size="11" fill="#1F2A44">1</text>
-            <circle cx="268" cy="19" r="2.6" fill="#1F2A44"/><circle cx="268" cy="27" r="2.6" fill="#1F2A44"/><circle cx="268" cy="35" r="2.6" fill="#1F2A44"/>
-            <circle cx="268" cy="27" r="19" fill="none" stroke="#F08A24" stroke-width="4"/>
-            <path d="M268 104V68M260 76l8-8 8 8" stroke="#F08A24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="20" y="72" width="150" height="12" rx="6" fill="#DCE5EF"/><rect x="20" y="92" width="200" height="9" rx="4.5" fill="#EEF2F7"/><rect x="20" y="108" width="180" height="9" rx="4.5" fill="#EEF2F7"/>
-          </svg>
-        </div>
-      </div>
-      <div class="step">
-        <h3><span class="n">2</span>「ホーム画面に追加」または「アプリをインストール」をタップ</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 150" role="img" aria-label="Chrome のメニューの中の「ホーム画面に追加」">
-            <rect x="1" y="1" width="298" height="148" rx="16" fill="#F2F4F7" stroke="#C9D6E4" stroke-width="2"/>
-            <rect x="96" y="10" width="194" height="130" rx="12" fill="#fff"/>
-            <text x="114" y="36" font-size="13" fill="#5B6782">新しいタブ</text>
-            <text x="114" y="64" font-size="13" fill="#5B6782">履歴</text>
-            <text x="114" y="92" font-size="13" fill="#5B6782">ブックマーク</text>
-            <rect x="102" y="102" width="182" height="32" rx="8" fill="#FFF1E2"/>
-            <text x="114" y="123" font-size="14" fill="#1F2A44">ホーム画面に追加</text>
-            <rect x="102" y="102" width="182" height="32" rx="8" fill="none" stroke="#F08A24" stroke-width="3.5"/>
-          </svg>
-        </div>
-        <p>メニューの下のほうにあります。見つからないときは、メニューを上にスクロールしてください。</p>
-      </div>
-      <div class="step">
-        <h3><span class="n">3</span>「インストール」をタップ</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 150" role="img" aria-label="確認画面の「インストール」ボタン">
-            <rect x="1" y="1" width="298" height="148" rx="16" fill="#7D8597" stroke="#C9D6E4" stroke-width="2"/>
-            <rect x="26" y="14" width="248" height="122" rx="20" fill="#fff"/>
-            <text x="46" y="44" font-size="14" fill="#1F2A44">アプリをインストール</text>
-            <image href="icons/icon-192.png" x="46" y="58" width="32" height="32"/>
-            <text x="90" y="80" font-size="13" fill="#1F2A44">KouSen式</text>
-            <text x="134" y="122" text-anchor="middle" font-size="13" fill="#2F6FE0">キャンセル</text>
-            <rect x="182" y="104" width="80" height="26" rx="13" fill="#2F6FE0"/>
-            <text x="222" y="122" text-anchor="middle" font-size="12" fill="#fff">インストール</text>
-            <rect x="177" y="99" width="90" height="36" rx="18" fill="none" stroke="#F08A24" stroke-width="3.5"/>
-          </svg>
-        </div>
-        <p>ボタンの名前が「追加」になっている機種もあります。</p>
-      </div>
-      <div class="step">
-        <h3><span class="n">4</span>ホーム画面のアイコンから開けば完成</h3>
-        <div class="fig">
-          <svg viewBox="0 0 300 130" role="img" aria-label="ホーム画面にKouSen式のアイコンが並んだ様子">
-            <rect x="1" y="1" width="298" height="128" rx="16" fill="#A8C6B5" stroke="#C9D6E4" stroke-width="2"/>
-            <g fill="#fff" opacity=".55"><circle cx="51" cy="41" r="23"/><circle cx="117" cy="41" r="23"/><circle cx="183" cy="41" r="23"/></g>
-            <clipPath id="andIcon"><circle cx="249" cy="41" r="23"/></clipPath>
-            <image href="icons/icon-maskable-512.png" x="226" y="18" width="46" height="46" clip-path="url(#andIcon)"/>
-            <circle cx="249" cy="41" r="29" fill="none" stroke="#F08A24" stroke-width="3.5"/>
-            <text x="249" y="88" text-anchor="middle" font-size="12" fill="#fff">KouSen式</text>
-            <g fill="#fff" opacity=".55"><rect x="28" y="96" width="46" height="22" rx="10"/><rect x="94" y="96" width="46" height="22" rx="10"/><rect x="160" y="96" width="46" height="22" rx="10"/></g>
-          </svg>
-        </div>
-      </div>
-      <p class="note">Chrome 以外のブラウザでも、メニューの中の「ホーム画面に追加」から同じように追加できます。</p>
-    </section>
-  </div>
-</dialog>
 
 <script>
 (function(){
   const $=id=>document.getElementById(id);
-  const KEY='korokoro-bookmark-seen';
-  const dlg=$('bm');
-  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-
-  // ---- 端末の判定でタブを切り替える ----
-  const ua=navigator.userAgent;
-  const isAndroid=/Android/i.test(ua);
-  const tabs=[$('tab-ios'),$('tab-and')];
-  function selectTab(t){
-    tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on});
-  }
-  tabs.forEach((b,i)=>{
-    b.addEventListener('click',()=>selectTab(b));
-    b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+1)%2];selectTab(n);n.focus()}});
-  });
-  selectTab(isAndroid?tabs[1]:tabs[0]);
-  if(standalone)$('already').hidden=false;
-
-  // ---- ポップアップのひら閉 ----
-  function openBm(){
-    if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');
-    document.body.classList.add('lock');
-    dlg.querySelector('.body').scrollTop=0;
-    $('bmTitle').focus();
-  }
-  function closeBm(){
-    if(typeof dlg.close==='function'&&dlg.open)dlg.close();else dlg.removeAttribute('open');
-    document.body.classList.remove('lock');
-    try{localStorage.setItem(KEY,'1')}catch(e){}
-    $('openBm').focus({preventScroll:true});
-  }
-  $('openBm').addEventListener('click',openBm);
-  $('closeBm').addEventListener('click',closeBm);
-  dlg.addEventListener('cancel',e=>{e.preventDefault();closeBm()});
-  dlg.addEventListener('click',e=>{if(e.target===dlg)closeBm()});
-
   // ---- 保護者の方へ ----
   const pg=$('pg');
   function openPg(){if(typeof pg.showModal==='function'){if(!pg.open)pg.showModal()}else pg.setAttribute('open','');document.body.classList.add('lock');pg.querySelector('.body').scrollTop=0;$('pgTitle').focus()}
@@ -940,21 +726,6 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.s)})}
   $('closePg').addEventListener('click',closePg);
   pg.addEventListener('cancel',e=>{e.preventDefault();closePg()});
   pg.addEventListener('click',e=>{if(e.target===pg)closePg()});
-
-  // 初めてのアクセスではさいしょからひょうじ（ホームがめんからひらいたときは除く）
-  let seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
-  if(!seen&&!standalone)openBm();
-
-  // ---- Android: その場でインストールできるときはボタンを出す ----
-  let deferred=null;
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installNow').hidden=false});
-  $('installNow').addEventListener('click',async()=>{
-    if(!deferred)return;
-    deferred.prompt();
-    try{await deferred.userChoice}catch(e){}
-    deferred=null;$('installNow').hidden=true;
-  });
-  window.addEventListener('appinstalled',()=>{$('installNow').hidden=true});
 
   // ---- ボタン画像：もどったときに消えていたら読み込み直す ----
   function fixArt(force){
