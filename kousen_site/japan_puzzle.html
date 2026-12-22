@@ -218,6 +218,7 @@ dialog.tuto::backdrop{background:rgba(15,25,45,.55)}
 </style>
 <link rel="stylesheet" href="ks-bg.css">
 <script src="ks-bg.js"></script>
+<script src="ks-points.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -402,7 +403,7 @@ function place(id,anim=true){
   if(rest()===0)win();
   else setMsg(`ピタッ！「${nameOf(p)}」がはまったよ。`,'ok');
 }
-function win(){
+function win(){window.KSPoints&&KSPoints.done();
   cleared[area]=true;save(KEY,cleared);updateBar();
   setMsg(area==='chubu'?'クリア！これで、47のk都道府県とどうふけんがh全ぜんh部ぶh揃そろったよ。':`クリア！レベル${LVNO[area]}「${AREA_NAME[area]}」のピースがh全ぜんh部ぶはまったよ。`,'ok');
   const order=AREAS;const n=order[order.indexOf(area)+1];

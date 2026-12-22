@@ -175,6 +175,7 @@ dialog.tuto::backdrop{background:rgba(30,10,18,.55)}
 </style>
 <link rel="stylesheet" href="ks-bg.css">
 <script src="ks-bg.js"></script>
+<script src="ks-points.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -376,6 +377,7 @@ $('zoom').addEventListener('click',()=>{setZoom(zoom>1?1:2.2)});
 /* ---------- できた ---------- */
 function finish(){
   if(!cur||$('clearBox'))return;
+  if(ops&&ops.length>=5)window.KSPoints&&KSPoints.done();
   const id=PICS[curIdx()].id;if(!doneList.includes(id)){doneList.push(id);save(KEY_DONE,doneList)}
   renderNums();sfx.clear();
   const lastOne=qi[LV]>=byLv[LV].length-1;

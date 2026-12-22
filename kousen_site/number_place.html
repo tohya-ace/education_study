@@ -167,6 +167,7 @@ dialog.tuto::backdrop{background:rgba(10,25,20,.55)}
 </style>
 <link rel="stylesheet" href="ks-bg.css">
 <script src="ks-bg.js"></script>
+<script src="ks-points.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -303,7 +304,7 @@ function check(){
     const pr=prog[N]||[];if(!pr.includes(qi[N])){pr.push(qi[N]);prog[N]=pr;save(KEY_PROG,prog)}
     renderNums();
     const last=qi[N]>=PZ[N].length-1;
-    const o=document.createElement('div');o.className='clear';o.id='clearBox';
+    window.KSPoints&&KSPoints.done();const o=document.createElement('div');o.className='clear';o.id='clearBox';
     o.innerHTML='<div class="t">クリア！</div><button class="next" id="goNext">'+(last?N+'×'+N+' h全ぜんh部ぶ h終おわり！':'h次つぎの h問もんh題だいへ ›')+'</button>';
     $('board').appendChild(o);
     $('goNext').addEventListener('click',()=>{if(!last)qi[N]++;closeClear();setup();scrollNums()});

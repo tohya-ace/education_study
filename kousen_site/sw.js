@@ -1,6 +1,6 @@
 // 知育Webアプリ KouSen式 Service Worker
 // ファイルを更新したら VERSION を上げてください（古いキャッシュが入れ替わります）
-const VERSION = 'v81';
+const VERSION = 'v82';
 const CACHE = 'kousen-' + VERSION;
 const FONT_CACHE = 'kousen-fonts';
 const ASSETS = [
@@ -9,6 +9,9 @@ const ASSETS = [
   './ks-bg.js',
   './ks-reco.css',
   './ks-reco.js',
+  './ks-points.js',
+  './ks-illust.js',
+  './zukan.html',
   './img/kousen_bg.webp',
   './index.html',
   './korokoro_puzzle.html',

@@ -196,6 +196,7 @@ dialog.tuto::backdrop{background:rgba(15,25,45,.55)}
 </style>
 <link rel="stylesheet" href="ks-bg.css">
 <script src="ks-bg.js"></script>
+<script src="ks-points.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -485,7 +486,7 @@ function bindDrag(d,p){
   };
   d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
 }
-function win(){
+function win(){window.KSPoints&&KSPoints.done();
   G.done=true;
   setTimeout(()=>{field.classList.add('done');celebrate()},250);
   const m=$('msg');m.hidden=false;m.className='msg ok';

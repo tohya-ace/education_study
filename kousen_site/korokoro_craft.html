@@ -240,6 +240,7 @@ button *{font-weight:700}
 </style>
 <link rel="stylesheet" href="ks-bg.css">
 <script src="ks-bg.js"></script>
+<script src="ks-points.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -558,7 +559,7 @@ function finish(paths){
   if(rem.S+rem.X>0){setMsg('ボールはk正ただしくk入はいりました。でもピースがまだh残のこっています。h全ぜんh部ぶh使つかうルートをh探さがそう。','ng');return}
   prog[lv+idx]=1;saveProg();renderNums();
   const last=idx===DATA[lv].length-1&&lv==='hard';
-  if(!last)setCleared(true);
+  window.KSPoints&&KSPoints.done();if(!last)setCleared(true);
   celebrate();
   setMsg(idx===DATA[lv].length-1?`クリア！「${LVNAME[lv]}」をh全ぜんh部ぶh終おえました。`:'クリア！k上うえの「h次つぎのh問もんh題だいへ」でh進すすもう。','ok');
 }

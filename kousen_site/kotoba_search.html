@@ -170,6 +170,7 @@ dialog.tuto::backdrop{background:rgba(10,25,20,.55)}
 </style>
 <link rel="stylesheet" href="ks-bg.css">
 <script src="ks-bg.js"></script>
+<script src="ks-points.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -322,7 +323,7 @@ function endDrag(){
 }
 board.addEventListener('pointerup',endDrag);board.addEventListener('pointercancel',()=>{drag=false;sel=null;render()});
 
-function showClear(silent){
+function showClear(silent){if(!silent)window.KSPoints&&KSPoints.done();
   done=true;
   const pr=prog[N]||[];if(!pr.includes(qi[N])){pr.push(qi[N]);prog[N]=pr;save(KEY_PROG,prog)}
   renderNums();if(!silent)sfx.clear();

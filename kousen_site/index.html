@@ -109,6 +109,22 @@ h1 .kicker{display:block;font-size:.42em;letter-spacing:.12em;color:var(--sub);m
 .bmBtn svg{width:20px;height:20px;flex:0 0 auto}
 .lead{margin:-2px 0 2px;color:var(--sub);font-size:.98rem}
 
+/* ---- イラストずかん（トップ） ---- */
+.zkBanner{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:20px;background:#FFFBF3;border:3px solid #E3B64A;box-shadow:0 5px 0 #B88A2E;color:#1F2A44;text-decoration:none}
+.zkBanner:active{transform:translateY(2px);box-shadow:0 3px 0 #B88A2E}
+.zkb-ic{flex:0 0 auto;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#FCEFD0}
+.zkb-ic svg{width:48px;height:48px}
+.zkb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.zkb-t{font-size:1.25rem;line-height:1.2;font-weight:600;font-family:"Klee One",var(--font)}
+.zkb-s{font-size:.85rem;color:#5B6782}
+.zkb-bar{position:relative;display:block;height:9px;border-radius:999px;background:#EFE4C8;overflow:hidden}
+.zkb-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,#F6C343,#F08A24)}
+.zkb-pt{flex:0 0 auto;display:grid;place-items:center;align-content:center;width:56px;height:56px;border-radius:50%;background:#F6C343;color:#5A3B00;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.zkb-pt b{font-weight:400;font-size:1.15rem}
+.zkb-pt small{font-size:.66rem}
+.zkBanner.ready .zkb-pt{background:#F08A24;color:#fff;animation:zkbPulse 2.4s ease-in-out infinite}
+@keyframes zkbPulse{0%,75%,100%{transform:none}85%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.zkBanner.ready .zkb-pt{animation:none}}
 /* ---- game buttons ---- */
 .games{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .game{position:relative;display:flex;align-items:center;height:clamp(128px,34vw,158px);border-radius:24px;overflow:hidden;
@@ -277,6 +293,7 @@ dialog.bm::backdrop{background:rgba(15,25,45,.55)}
 </style>
 <link rel="stylesheet" href="ks-bg.css">
 <script src="ks-bg.js"></script>
+<script src="ks-points.js"></script>
 <link rel="stylesheet" href="ks-reco.css">
 </head>
 <body>
@@ -293,6 +310,11 @@ dialog.bm::backdrop{background:rgba(15,25,45,.55)}
     </div>
   </header>
   <p class="lead">k学がくk年ねんや カテゴリを h選えらんでね。</p>
+  <a class="zkBanner" href="zukan.html" id="zkBanner">
+    <span class="zkb-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="9" y="28" width="46" height="28" rx="6" fill="#2A2230"/><rect x="5" y="17" width="54" height="15" rx="6" fill="#2A2230"/><rect x="13" y="33" width="38" height="18" rx="3" fill="none" stroke="#C9A04A" stroke-width="2"/><rect x="28" y="14" width="8" height="42" rx="2" fill="#D9342B"/><ellipse cx="24" cy="13" rx="8" ry="5" fill="#E8473D"/><ellipse cx="40" cy="13" rx="8" ry="5" fill="#E8473D"/><circle cx="32" cy="14" r="4" fill="#D9342B"/></svg></span>
+    <span class="zkb-tx"><span class="zkb-t">イラストずかん</span><span class="zkb-s"><span id="zkbGot">0</span><span id="zkbMsg"> / 1000まい あつめたよ</span></span><span class="zkb-bar" aria-hidden="true"><i id="zkbBar"></i></span></span>
+    <span class="zkb-pt" aria-label="いまの ポイント"><b id="zkbPt">0</b><small>pt</small></span>
+  </a>
 
     <ul class="cats">
     <li class="wide"><a class="cat wide" href="cat_pre.html" style="--hill:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 40%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 26 Q30 8 60 20 T120 18 T200 14 V40 H0Z%27 fill=%27%23F2A33A%27 fill-opacity=%27.16%27/%3E%3Cpath d=%27M0 32 Q40 20 90 30 T200 26 V40 H0Z%27 fill=%27%23F2A33A%27 fill-opacity=%27.2%27/%3E%3C/svg%3E');--tint:#FFF1DC;--edge:#F2A33A"><span class="deco" aria-hidden="true"><i style="left:12px;top:8px;--r:-10deg">🎈</i><i style="left:12px;bottom:8px;--r:8deg">🧩</i><i style="right:96px;top:8px;--r:-6deg">🖍️</i><i style="right:16px;top:10px;--r:12deg">⭐</i><i style="right:58px;bottom:8px;--r:-8deg">🍎</i><i style="right:14px;bottom:8px;--r:6deg">🚂</i></span><span class="ic" aria-hidden="true">🧸</span><span class="big">h就しゅうh学がくh前まえ</span><span class="cnt">20この ゲーム</span></a></li>
@@ -354,5 +376,21 @@ dialog.bm::backdrop{background:rgba(15,25,45,.55)}
 })();
 </script>
 <script src="ks-reco.js"></script>
+<script>
+(function(){
+  function upd(){
+    var P=window.KSPoints;if(!P)return;var st=P.state();
+    var g=document.getElementById('zkbGot');if(!g)return;
+    g.textContent=st.got.length;
+    document.getElementById('zkbPt').textContent=st.p;
+    document.getElementById('zkbBar').style.width=(st.got.length/P.TOTAL*100)+'%';
+    var ready=st.p>=P.NEED&&st.got.length<P.TOTAL;
+    document.getElementById('zkBanner').classList.toggle('ready',ready);
+    document.getElementById('zkbMsg').textContent=ready?' / 1000まい ・ イラストが もらえるよ！':' / 1000まい あつめたよ';
+  }
+  upd();window.addEventListener('pageshow',upd);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')upd()});
+})();
+</script>
 </body>
 </html>
