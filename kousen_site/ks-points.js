@@ -1,14 +1,14 @@
 /* KouSen式：ポイントとイラスト図鑑
    ・ゲームを最後まで終えると 10pt。100pt たまると、まだ持っていないイラストが 1まい もらえる（ランダム）
    ・「結果」画面（#result / #resV）が表示されたとき、またはパズルのクリア時（KSPoints.done() をよぶ）に加算
-   ・「やめる」で途中終了したときは加算しない。同じゲームを連打できないよう、15秒あける
+   ・「やめる」で途中終了したときは加算しない。同じ結果画面の出し直しで重ならないよう、5秒あける
    ・記録はこの端末の中（localStorage）だけに保存し、どこにも送らない
    ・イラストの画像は illust/0001.webp 〜 illust/1000.webp。まだ無い番号は仮の絵を表示する */
 (function(){
   'use strict';
   if(window.KSPoints) return;
 
-  var KEY = 'ks-points', PER = 10, NEED = 100, COOL = 15000, TOTAL = 1000;
+  var KEY = 'ks-points', PER = 10, NEED = 100, COOL = 5000, TOTAL = 1000;
   var IMG_DIR = 'illust/';
   var BOX_BLACK = '#2A2230';
 
@@ -77,15 +77,19 @@
   }
   /* <div class="ksp-art"> の中に 画像 か 仮の絵 を入れる */
   function art(it, opt){
+    addCSS();
     var wrap = document.createElement('div');
     wrap.className = 'ksp-art';
     wrap.innerHTML = placeholder(it);
-    var img = new Image();
+    // 画像は仮の絵の上に重ねる（DOMの中に置くので、lazy でも正しく読み込まれる）
+    var img = document.createElement('img');
     img.alt = '';
     img.decoding = 'async';
     if(opt && opt.lazy) img.loading = 'lazy';
-    img.onload = function(){ wrap.innerHTML = ''; wrap.appendChild(img); wrap.classList.add('has-img'); };
+    img.onload = function(){ wrap.classList.add('has-img'); };
+    img.onerror = function(){ if(img.parentNode) img.parentNode.removeChild(img); };
     img.src = IMG_DIR + no4(it.id) + '.webp';
+    wrap.appendChild(img);
     return wrap;
   }
   /* 名前（漢字にふりがな）。よみ は 全体のひらがな なので、名前に漢字があるときだけ上に小さく出す */
@@ -98,8 +102,9 @@
   var CSS = [
     '.ksp-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:2147483000;display:flex;align-items:center;gap:12px;min-width:250px;max-width:calc(100vw - 24px);padding:10px 18px 10px 12px;border-radius:999px;background:#fff;color:#1F2A44;box-shadow:0 4px 0 #183766,0 10px 26px rgba(24,55,102,.25);border:3px solid #274F8E;font-family:var(--font,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif);transition:transform .38s cubic-bezier(.2,1.4,.4,1);pointer-events:none}',
     '.ksp-toast.on{transform:translate(-50%,0)}',
-    '.ksp-toast .pt{flex:0 0 auto;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#F6C343;color:#5A3B00;font-size:1.2rem;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}',
-    '.ksp-toast .pt small{display:block;font-size:.62rem;margin-top:1px}',
+    '.ksp-toast .pt{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:3.3em;height:3.3em;border-radius:50%;background:#F6C343;color:#5A3B00;font-size:16px;line-height:1;text-align:center;white-space:nowrap;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}',
+    '.ksp-toast .pt b{display:block;font-weight:400;font-size:1.2em;line-height:1;letter-spacing:-.02em}',
+    '.ksp-toast .pt small{display:block;font-size:.65em;line-height:1;margin-top:.15em}',
     '.ksp-toast .tx{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}',
     '.ksp-toast .tx b{font-weight:400;font-size:.95rem;white-space:nowrap}',
     '.ksp-bar{position:relative;height:12px;border-radius:999px;background:#E6EFF6;overflow:hidden}',
@@ -129,8 +134,8 @@
     '.ksp-card.shown .ksp-box,.ksp-card.shown .ksp-tap,.ksp-card.shown .before{display:none}',
     '@keyframes kspPop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}',
     '.ksp-frame{position:relative;width:min(260px,78vw);aspect-ratio:1;margin:4px auto 10px;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 3px #E3B64A,0 6px 0 3px #B88A2E}',
-    '.ksp-art{width:100%;height:100%;display:block}',
-    '.ksp-art img,.ksp-art svg{display:block;width:100%;height:100%;object-fit:cover}',
+    '.ksp-art{position:relative;display:block;width:100%;height:auto;aspect-ratio:1/1;overflow:hidden}',
+    '.ksp-art img,.ksp-art svg{position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}',
     '.ksp-no{display:inline-block;margin:0 0 2px;padding:1px 10px;border-radius:999px;background:#274F8E;color:#fff;font-size:.8rem;letter-spacing:.04em}',
     '.ksp-title{display:flex;flex-direction:column-reverse;align-items:center;margin:2px 0 2px}',
     '.ksp-title .ksp-nm{font-size:1.35rem;line-height:1.3}',
@@ -165,7 +170,7 @@
     var cur = after % NEED, full = after >= NEED;
     var msg = full ? 'イラストが もらえるよ！' : 'あと ' + (NEED - cur) + 'ptで イラスト';
     var from = Math.min(before, NEED), to = full ? NEED : cur;
-    toastEl.innerHTML = '<span class="pt">+' + PER + '<small>pt</small></span><span class="tx"><b>' + msg + '</b><span class="ksp-bar"><i style="width:' + from + '%"></i></span></span>';
+    toastEl.innerHTML = '<span class="pt"><b>+' + PER + '</b><small>pt</small></span><span class="tx"><b>' + msg + '</b><span class="ksp-bar"><i style="width:' + from + '%"></i></span></span>';
     clearTimeout(toastTimer);
     requestAnimationFrame(function(){
       toastEl.classList.add('on');
